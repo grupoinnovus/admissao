@@ -429,12 +429,20 @@ function caixaFoto(c, parte, arquivo) {
       '</div>';
   }
 
-  return '<button type="button" class="foto vazia" data-slot="' + esc(chaveEntrada) + '"' +
-    ' data-cam="' + c.id + '" data-parte="' + esc(parte) + '">' +
+  var rotulo = parte ? parte : (c.varios && window.arquivosDe(R, c.id).length ? 'Adicionar outra' : 'Enviar documento');
+  var dados = ' data-arquivo="' + c.id + '" data-parte="' + esc(parte) + '"';
+  return '<div class="foto vazia" data-slot="' + esc(chaveEntrada) + '">' +
     '<span class="foto-icone" aria-hidden="true">+</span>' +
-    '<span class="foto-txt"><b>' + esc(parte ? parte : (c.varios && window.arquivosDe(R, c.id).length ? 'Adicionar outra' : 'Tirar foto')) + '</b>' +
-    '<span>toque para abrir a câmera</span></span>' +
-    '</button>';
+    '<span class="foto-txt"><b>' + esc(rotulo) + '</b>' +
+    '<span>escolha como quer enviar</span></span>' +
+    '<span class="foto-acoes">' +
+      '<button type="button" class="btn sec peq" data-cam="' + c.id + '" data-parte="' + esc(parte) + '">Câmera</button>' +
+      '<label class="btn sec peq">Galeria' +
+        '<input type="file" accept="image/*"' + dados + '></label>' +
+      '<label class="btn sec peq">Arquivo' +
+        '<input type="file" accept="application/pdf,image/*"' + dados + '></label>' +
+    '</span>' +
+    '</div>';
 }
 
 function tamanho(bytes) {
