@@ -851,8 +851,15 @@ function usarFoto() {
   var pronto = CAM.pronto, campo = CAM.campo, parte = CAM.parte;
   fecharCamera();
   if (!pronto) return;
-  var caixa = document.querySelector('.foto[data-cam="' + campo + '"][data-parte="' + parte + '"]');
-  if (!caixa) return;
+  /* o botão Câmera fica dentro da caixa vazia do documento */
+  var botao = document.querySelector('[data-cam="' + campo + '"][data-parte="' + parte + '"]');
+  var caixa = botao && botao.closest('.foto');
+  if (!caixa) {
+    /* a lista foi redesenhada com a câmera aberta: envia mesmo assim,
+       em vez de perder a foto sem avisar */
+    caixa = document.createElement('div');
+    caixa.innerHTML = '<span class="foto-txt"><b></b></span>';
+  }
   subirPronto(caixa, campo, parte, Promise.resolve(pronto));
 }
 
