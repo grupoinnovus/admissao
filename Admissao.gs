@@ -482,6 +482,9 @@ function extensao_(mime) {
   if (mime === 'application/pdf') return 'pdf';
   if (mime === 'image/png') return 'png';
   if (mime === 'image/webp') return 'webp';
+  if (mime === 'image/heic') return 'heic';
+  if (mime === 'image/heif') return 'heif';
+  if (mime === 'image/gif') return 'gif';
   return 'jpg';
 }
 

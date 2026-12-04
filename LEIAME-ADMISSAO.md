@@ -285,7 +285,7 @@ link. Use quando a vaga cair.
 - **Configurações** (aba no painel): trocar a senha e escolher tema claro ou escuro. O botão de sol/lua no topo também alterna o tema, no painel e na ficha do candidato.
 - **Esqueceu a senha?** No Apps Script, rode `redefinirRH()`: volta para `mudar123` e apaga o usuário `admin` da versão antiga.
 - **Documentos pedidos** (só a lista da empresa): RG, CPF, CNH, CTPS Digital, comprovante de residência, certidão de nascimento/casamento, título de eleitor, certificado de reservista, certificado de escolaridade e cartão SIDPASS. Para quem tem filhos: certidão de nascimento, CPF, cartão de vacina e declaração de frequência escolar (7 a 14 anos).
-- Saíram: selfie, certidões negativas, pensão, uniforme, dados bancários, cônjuge e tudo que era de segurança (ATA, CNV, tatuagem).
+- Saíram: selfie, certidões negativas, pensão, uniforme, cônjuge e tudo que era de segurança (ATA, CNV, tatuagem).
 - **Visual:** fundo em `img/fundo-innovus.jpg`, logo em `img/` e embutida em `js/logo.js`. Cores no início de `css/admissao.css`.
 
 ### Para publicar de novo

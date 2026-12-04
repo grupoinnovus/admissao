@@ -89,6 +89,20 @@ window.SECOES_CANDIDATO = [
   },
 
   {
+    id: 'banco',
+    nome: 'Dados bancários',
+    texto: 'É por onde entra o seu salário. Confira dígito por dígito.',
+    campos: [
+      { id: 'pix',        rot: 'Chave PIX',        tipo: 'texto', larg: 'cheia',
+        ajuda: 'CPF, telefone, e-mail ou chave aleatória. Preencha o PIX ou a conta abaixo.' },
+      { id: 'banco',      rot: 'Banco',            tipo: 'texto' },
+      { id: 'agencia',    rot: 'Agência',          tipo: 'texto' },
+      { id: 'conta',      rot: 'Número da conta',  tipo: 'texto', ajuda: 'Com o dígito.' },
+      { id: 'tipo_conta', rot: 'Tipo de conta',    tipo: 'opcao', opcoes: ['Conta corrente', 'Poupança'] }
+    ]
+  },
+
+  {
     id: 'declaracao',
     nome: 'Declaração',
     campos: [

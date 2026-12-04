@@ -438,9 +438,9 @@ function caixaFoto(c, parte, arquivo) {
     '<span class="foto-acoes">' +
       '<button type="button" class="btn sec peq" data-cam="' + c.id + '" data-parte="' + esc(parte) + '">Câmera</button>' +
       '<label class="btn sec peq">Galeria' +
-        '<input type="file" accept="image/*"' + dados + '></label>' +
+        '<input type="file" accept="image/*,.heic,.heif"' + dados + '></label>' +
       '<label class="btn sec peq">Arquivo' +
-        '<input type="file" accept="application/pdf,image/*"' + dados + '></label>' +
+        '<input type="file" accept="application/pdf,.pdf,image/*,.heic,.heif"' + dados + '></label>' +
     '</span>' +
     '</div>';
 }
@@ -451,29 +451,79 @@ function tamanho(bytes) {
   return kb < 1024 ? Math.round(kb) + ' KB' : (kb / 1024).toFixed(1) + ' MB';
 }
 
-/* reduz a foto antes de subir: celular tira em 4000px e 4 MB,
-   e 1600px já deixa qualquer documento legível */
-function prepararArquivo(file) {
-  if (file.type === 'application/pdf') {
-    return lerBase64(file).then(function (d) {
-      return { mime: 'application/pdf', dados: d, previa: '' };
-    });
+/* Arquivos que vêm da galeria ou do gerenciador de arquivos são mais
+   imprevisíveis que a foto da câmera: o celular pode informar o tipo
+   em branco, entregar HEIC (iPhone e alguns Samsung) ou um PDF sem
+   extensão. Então o tipo é descoberto pelo conteúdo, e se a imagem não
+   puder ser reduzida, o original segue como está em vez de falhar. */
+var TIPOS_POR_EXT = { pdf: 'application/pdf', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+                      webp: 'image/webp', gif: 'image/gif', heic: 'image/heic', heif: 'image/heif' };
+
+function cabecalho(file) {
+  return new Promise(function (ok) {
+    var fr = new FileReader();
+    fr.onload = function () { ok(String(fr.result || '')); };
+    fr.onerror = function () { ok(''); };
+    fr.readAsText(file.slice(0, 5));
+  });
+}
+
+function tipoOriginal(file) {
+  if (file.type) return file.type;
+  var m = /\.([a-z0-9]+)$/i.exec(file.name || '');
+  return (m && TIPOS_POR_EXT[m[1].toLowerCase()]) || '';
+}
+
+function decodificar(file) {
+  /* createImageBitmap respeita a rotação da foto e abre arquivos que
+     o <img> às vezes recusa; o <img> fica de reserva */
+  if (window.createImageBitmap) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return viaImg(file); });
   }
+  return viaImg(file);
+}
+
+function viaImg(file) {
   return new Promise(function (ok, erro) {
     var url = URL.createObjectURL(file);
     var img = new Image();
-    img.onload = function () {
-      URL.revokeObjectURL(url);
-      var max = 1600;
-      var e = Math.min(1, max / Math.max(img.width, img.height));
-      var w = Math.round(img.width * e), h = Math.round(img.height * e);
-      ok(desenharPronto(img, w, h, 0.78));
-    };
-    img.onerror = function () {
-      URL.revokeObjectURL(url);
-      erro(new Error('Não consegui abrir essa imagem. Tente tirar a foto de novo.'));
-    };
+    img.onload = function () { URL.revokeObjectURL(url); ok(img); };
+    img.onerror = function () { URL.revokeObjectURL(url); erro(new Error('decodificar')); };
     img.src = url;
+  });
+}
+
+function prepararArquivo(file) {
+  if (!file.size) return Promise.reject(new Error('Esse arquivo está vazio.'));
+
+  return cabecalho(file).then(function (cab) {
+    var tipo = tipoOriginal(file);
+    var ehPdf = tipo === 'application/pdf' || cab.indexOf('%PDF') === 0 || /\.pdf$/i.test(file.name || '');
+    if (ehPdf) {
+      return lerBase64(file).then(function (d) {
+        return { mime: 'application/pdf', dados: d, previa: '' };
+      });
+    }
+
+    return decodificar(file).then(function (img) {
+      var largura = img.width, altura = img.height;
+      var e = Math.min(1, 1600 / Math.max(largura, altura));
+      var pronto = desenharPronto(img, Math.round(largura * e), Math.round(altura * e), 0.78);
+      if (img.close) img.close();
+      return pronto;
+    }).catch(function () {
+      /* não deu para reduzir (HEIC, por exemplo): manda o original */
+      if (file.size > 15 * 1024 * 1024) {
+        throw new Error('Esse formato de imagem não abre aqui e o arquivo é grande. ' +
+          'Mande como PDF ou tire a foto pela câmera.');
+      }
+      if (tipo.indexOf('image/') !== 0) {
+        throw new Error('Esse tipo de arquivo não é aceito. Envie foto ou PDF.');
+      }
+      return lerBase64(file).then(function (d) {
+        return { mime: tipo, dados: d, previa: '' };
+      });
+    });
   });
 }
 
