@@ -34,15 +34,16 @@ window.SECOES_CANDIDATO = [
     texto: 'Envie cada documento digitalizado, em foto ou PDF, bem identificado. ' +
            'Apoie numa superfície clara, sem sombra em cima, e confira se dá para ler antes de enviar.',
     campos: [
-      { id: 'doc_rg',       rot: 'RG',                           tipo: 'foto', obrig: true,
-        partes: ['Frente', 'Verso'] },
-      { id: 'doc_cpf',      rot: 'Cópia do CPF',                 tipo: 'foto', obrig: true,
-        ajuda: 'Se o número já estiver no seu RG ou na CNH, pode mandar o mesmo documento aqui.' },
-
-      { id: 'tem_cnh',      rot: 'Você tem CNH?',                tipo: 'simnao', obrig: true },
+      { id: 'tem_cnh',      rot: 'Você tem CNH?',                tipo: 'simnao', obrig: true,
+        ajuda: 'A CNH vale como RG e CPF: quem tem CNH não precisa enviar os dois.' },
       { id: 'doc_cnh',      rot: 'Cópia da CNH',                 tipo: 'foto', se: 'tem_cnh=Sim', obrig: true,
         partes: ['Frente', 'Verso'],
         ajuda: 'Se usa a CNH digital, o PDF do aplicativo Carteira Digital de Trânsito também serve.' },
+
+      { id: 'doc_rg',       rot: 'RG',                           tipo: 'foto', se: 'tem_cnh!=Sim', obrig: true,
+        partes: ['Frente', 'Verso'] },
+      { id: 'doc_cpf',      rot: 'Cópia do CPF',                 tipo: 'foto', se: 'tem_cnh!=Sim', obrig: true,
+        ajuda: 'Se o número já estiver no seu RG, pode mandar o mesmo documento aqui.' },
 
       { id: 'doc_ctps',     rot: 'CTPS Digital',                 tipo: 'foto', obrig: true,
         ajuda: 'No aplicativo CTPS Digital, toque em Contratos e depois em compartilhar. Serve a foto da tela ou o PDF.' },
@@ -142,8 +143,12 @@ window.todosCampos = function () {
 /* o campo está visível com as respostas atuais? */
 window.campoVisivel = function (campo, resp) {
   if (!campo.se) return true;
-  var p = campo.se.split('=');
-  return (resp[p[0]] || '') === p[1];
+  /* 'campo=Valor' mostra só quando bate; 'campo!=Valor' mostra
+     sempre, menos quando bate (inclusive enquanto não respondeu) */
+  var neg = campo.se.indexOf('!=') > -1;
+  var p = campo.se.split(neg ? '!=' : '=');
+  var bate = (resp[p[0]] || '') === p[1];
+  return neg ? !bate : bate;
 };
 
 /* quantas fotos aquele campo espera, e quais os rótulos delas */
