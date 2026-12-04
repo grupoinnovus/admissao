@@ -1,10 +1,9 @@
 /**
  * ============================================================
- *  VEGAS — FICHA DE ADMISSÃO
- *  Backend em Google Apps Script. É separado do sistema de
- *  levantamento de segurança, de propósito: aqui tem CPF, dados
- *  bancários e nome de filho menor. Planilha separada, acesso
- *  separado, expurgo separado.
+ *  GRUPO INNOVUS — FICHA DE ADMISSÃO
+ *  Backend em Google Apps Script. Planilha própria, de propósito:
+ *  aqui tem CPF, documentos pessoais e nome de filho menor.
+ *  Acesso separado, expurgo separado.
  *
  *  COMO INSTALAR
  *  1. script.google.com > Novo projeto
@@ -22,18 +21,18 @@
  */
 
 var CFG = {
-  NOME_PLANILHA: 'Vegas — Admissões',
+  NOME_PLANILHA: 'Grupo Innovus — Admissões',
   /* meses até a ficha entrar no relatório de expurgo da LGPD */
   RETENCAO_MESES: 24,
 
   /* Usuário e senha criados na primeira vez que instalar() roda.
      Depois disso, mude pela função trocarSenha() — editar aqui
      não muda nada, porque a senha já foi gravada. */
-  USUARIO_INICIAL: 'admin',
-  SENHA_INICIAL: 'Vegas4747@',
+  USUARIO_INICIAL: 'rh',   /* aparece como RH; o login ignora maiúsculas */
+  SENHA_INICIAL: 'mudar123',
 
   /* pasta do Drive onde ficam as fotos dos documentos */
-  PASTA_RAIZ: 'Vegas — Documentos de admissão',
+  PASTA_RAIZ: 'Grupo Innovus — Documentos de admissão',
 
   /* tamanho máximo de cada arquivo já decodificado, em MB.
      O celular manda foto de 4 MB; o aplicativo reduz antes de
@@ -74,8 +73,8 @@ function instalar() {
 
   var us = lerUsuarios_();
   var criouUsuario = false;
-  if (!Object.keys(us).length) {
-    us[CFG.USUARIO_INICIAL] = { hash: resumo_(CFG.SENHA_INICIAL), nome: 'Administrador' };
+  if (!us[CFG.USUARIO_INICIAL]) {
+    us[CFG.USUARIO_INICIAL] = { hash: resumo_(CFG.SENHA_INICIAL), nome: 'RH' };
     gravarUsuarios_(us);
     criouUsuario = true;
   }
@@ -86,7 +85,7 @@ function instalar() {
     '============================================================\n' +
     ' PLANILHA    : ' + ss.getUrl() + '\n' +
     ' FOTOS EM    : Drive, pasta "' + CFG.PASTA_RAIZ + '"\n' +
-    ' USUÁRIO     : ' + CFG.USUARIO_INICIAL + '\n' +
+    ' USUÁRIO     : RH\n' +
     ' SENHA       : ' + (criouUsuario ? CFG.SENHA_INICIAL : '(já existia, não foi mexida)') + '\n' +
     ' CHAVE DO RH : ' + chave + '\n' +
     '------------------------------------------------------------\n' +
@@ -94,7 +93,8 @@ function instalar() {
     ' Aplicativo da Web, executar como Eu, acesso Qualquer pessoa.\n' +
     ' A URL /exec vai em js/config.js. Só ela.\n' +
     ' No painel, entre com o usuário e a senha acima.\n' +
-    ' Para trocar a senha: trocarSenha(\'admin\', \'NovaSenha123\')\n' +
+    ' A senha pode ser trocada dentro do painel, em Configurações.\n' +
+    ' Esqueceu a senha? Rode redefinirRH() aqui no Apps Script.\n' +
     '============================================================\n';
   Logger.log(msg);
   try { SpreadsheetApp.getUi().alert(msg); } catch (e) {}
@@ -185,7 +185,7 @@ function fichasParaExpurgo() {
 function doGet(e) {
   return HtmlService.createHtmlOutput(
     '<div style="font-family:system-ui;padding:32px;max-width:520px">' +
-    '<h2>Vegas — Admissões</h2>' +
+    '<h2>Grupo Innovus — Admissões</h2>' +
     '<p>Este endereço é o servidor das fichas. Ele não abre ficha nenhuma sozinho.</p>' +
     '<p>Cole esta URL em <b>js/config.js</b> e use o painel para gerar o link de cada candidato.</p>' +
     '</div>');
@@ -203,6 +203,7 @@ function doPost(e) {
     if (acao === 'ler')    return json_(lerFicha_(dados.id));
     if (acao === 'salvar') return json_(salvarFicha_(dados.id, dados.dados));
     if (acao === 'login')   return json_(login_(dados.usuario, dados.senha));
+    if (acao === 'alterarSenha') return json_(alterarSenha_(dados.usuario, dados.senhaAtual, dados.novaSenha));
     if (acao === 'arquivo') return json_(guardarArquivo_(dados));
     if (acao === 'tirarArquivo') return json_(tirarArquivo_(dados.id, dados.driveId));
 
@@ -352,9 +353,47 @@ function login_(usuario, senha) {
   };
 }
 
+/* Troca de senha feita pelo próprio usuário, dentro do painel.
+   Exige a senha atual: quem só pegou o painel aberto num computador
+   não consegue trancar o dono para fora. */
+function alterarSenha_(usuario, atual, nova) {
+  var nome = String(usuario || '').trim().toLowerCase();
+  var us = lerUsuarios_();
+  var u = us[nome];
+  if (!u || !atual || u.hash !== resumo_(atual)) {
+    Utilities.sleep(800);
+    registrar_('troca de senha negada', '', nome);
+    return { ok: false, erro: 'A senha atual não confere.' };
+  }
+  if (!nova || String(nova).length < 8) {
+    return { ok: false, erro: 'A nova senha precisa de pelo menos 8 caracteres.' };
+  }
+  if (nova === atual) {
+    return { ok: false, erro: 'A nova senha precisa ser diferente da atual.' };
+  }
+  us[nome].hash = resumo_(nova);
+  gravarUsuarios_(us);
+  registrar_('senha trocada', '', nome);
+  return { ok: true };
+}
+
+/** Esqueceu a senha do RH? Rode esta função no Apps Script.
+ *  Volta o usuário RH com a senha inicial (mudar123) e apaga o
+ *  usuário "admin" da versão antiga, se existir. */
+function redefinirRH() {
+  var us = lerUsuarios_();
+  us[CFG.USUARIO_INICIAL] = { hash: resumo_(CFG.SENHA_INICIAL), nome: 'RH' };
+  delete us['admin'];   /* usuário de fábrica da versão antiga */
+  gravarUsuarios_(us);
+  var m = 'Usuário RH com a senha ' + CFG.SENHA_INICIAL + '. Troque-a no painel, em Configurações.';
+  Logger.log(m);
+  try { SpreadsheetApp.getUi().alert(m); } catch (e) {}
+  return m;
+}
+
 /** Cria ou troca a senha de um usuário do painel.
  *  Rode assim, direto no editor do Apps Script:
- *      trocarSenha('admin', 'NovaSenhaForte123')            */
+ *      trocarSenha('rh', 'NovaSenhaForte123')            */
 function trocarSenha(usuario, novaSenha) {
   var nome = String(usuario || '').trim().toLowerCase();
   if (!nome) throw new Error('Informe o usuário.');

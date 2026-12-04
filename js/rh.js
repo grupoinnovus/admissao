@@ -9,7 +9,7 @@ var FILTRO = { status: '', busca: '' };
 var ORDEM = { col: 'criadaEm', desc: true };
 
 document.addEventListener('DOMContentLoaded', function () {
-  $('logoTopo').src = window.INNOVUS_LOGO;
+  $('logoTopo').src = window.TEMA.logo();
 
   atualizarTopo();
 
@@ -39,7 +39,102 @@ function render() {
      a lista de fichas precisa da largura toda para a tabela */
   if (!logado) { $('abas').hidden = true; return telaAcesso(); }
   $('abas').hidden = false;
-  if (ABA === 'nova') telaNova(); else telaFichas();
+  Array.prototype.forEach.call($('abas').children, function (x) { x.classList.toggle('on', x.dataset.aba === ABA); });
+  avisoSenhaPadrao();
+  if (ABA === 'nova') telaNova();
+  else if (ABA === 'config') telaConfig();
+  else telaFichas();
+}
+
+/* ============================================================
+   aviso enquanto a senha ainda é a de fábrica
+   ============================================================ */
+function avisoSenhaPadrao() {
+  var el = $('avisoSenha');
+  var s = window.API.sessao();
+  var mostrar = !!(s && s.padrao) && ABA !== 'config';
+  el.hidden = !mostrar;
+  if (!mostrar) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="aviso erro" style="margin:16px 0 0"><b>Você ainda está usando a senha inicial.</b> ' +
+    'Troque agora, para que só o RH entre aqui. ' +
+    '<button class="btn mini" id="btnTrocarAgora" style="margin-left:8px">Trocar a senha</button></div>';
+  $('btnTrocarAgora').addEventListener('click', function () { ABA = 'config'; render(); });
+}
+
+/* ============================================================
+   configurações: aparência e senha
+   ============================================================ */
+function telaConfig() {
+  var s = window.API.sessao() || {};
+  var tema = window.TEMA.atual();
+  $('tela').innerHTML =
+    '<div class="config-grade">' +
+
+    '<section class="cartao-aco">' +
+      '<h1 class="titulo-icone">Aparência</h1>' +
+      '<p class="sub">Vale só para este aparelho.</p>' +
+      '<div class="opcoes-tema" role="radiogroup" aria-label="Tema">' +
+        '<button type="button" role="radio" data-tema="claro" aria-checked="' + (tema === 'claro') + '" class="op-tema' + (tema === 'claro' ? ' on' : '') + '">' +
+          '<span class="amostra claro"></span><b>Claro</b></button>' +
+        '<button type="button" role="radio" data-tema="escuro" aria-checked="' + (tema === 'escuro') + '" class="op-tema' + (tema === 'escuro' ? ' on' : '') + '">' +
+          '<span class="amostra escuro"></span><b>Escuro</b></button>' +
+      '</div>' +
+    '</section>' +
+
+    '<section class="cartao-aco">' +
+      '<h1 class="titulo-icone">Minha conta</h1>' +
+      '<p class="sub">Entrou como <b>' + esc(s.nome || s.usuario || '') + '</b>.</p>' +
+      '<h2 class="sub-titulo">Modificar senha</h2>' +
+      '<div class="campo cheia"><label for="snAtual">Senha atual</label>' +
+        '<input type="password" id="snAtual" autocomplete="current-password"></div>' +
+      '<div class="campo cheia" style="margin-top:12px"><label for="snNova">Nova senha</label>' +
+        '<p class="ajuda">Pelo menos 8 caracteres.</p>' +
+        '<input type="password" id="snNova" autocomplete="new-password"></div>' +
+      '<div class="campo cheia" style="margin-top:12px"><label for="snConf">Repita a nova senha</label>' +
+        '<input type="password" id="snConf" autocomplete="new-password"></div>' +
+      '<div id="snMsg"></div>' +
+      '<div class="btn-linha" style="margin-top:16px">' +
+        '<button class="btn" id="btnSenha">Salvar nova senha</button>' +
+        '<button class="btn sec" id="btnSairConta">Sair do painel</button>' +
+      '</div>' +
+    '</section>' +
+
+    '</div>';
+
+  Array.prototype.forEach.call($('tela').querySelectorAll('.op-tema'), function (b) {
+    b.addEventListener('click', function () {
+      window.TEMA.definir(b.dataset.tema);
+      Array.prototype.forEach.call($('tela').querySelectorAll('.op-tema'), function (x) {
+        var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on);
+      });
+    });
+  });
+
+  $('btnSairConta').addEventListener('click', sair);
+
+  function trocar() {
+    var at = $('snAtual').value, nv = $('snNova').value, cf = $('snConf').value;
+    var msg = function (cls, t) { $('snMsg').innerHTML = '<div class="aviso ' + cls + '">' + esc(t) + '</div>'; };
+    if (!at || !nv || !cf) return msg('erro', 'Preencha os três campos.');
+    if (nv.length < 8) return msg('erro', 'A nova senha precisa de pelo menos 8 caracteres.');
+    if (nv !== cf) return msg('erro', 'A confirmação não é igual à nova senha.');
+    if (nv === at) return msg('erro', 'A nova senha precisa ser diferente da atual.');
+    var b = $('btnSenha'); b.disabled = true; b.textContent = 'Salvando…'; $('snMsg').innerHTML = '';
+    window.API.alterarSenha(at, nv).then(function () {
+      var sess = window.API.sessao(); if (sess) { sess.padrao = false; window.API.abrirSessao(sess); }
+      $('snAtual').value = $('snNova').value = $('snConf').value = '';
+      b.disabled = false; b.textContent = 'Salvar nova senha';
+      avisoSenhaPadrao();
+      msg('bom', 'Senha alterada. Use a nova na próxima vez que entrar.');
+    }).catch(function (e) {
+      b.disabled = false; b.textContent = 'Salvar nova senha';
+      msg('erro', e.message);
+    });
+  }
+  $('btnSenha').addEventListener('click', trocar);
+  ['snAtual', 'snNova', 'snConf'].forEach(function (id) {
+    $(id).addEventListener('keydown', function (ev) { if (ev.key === 'Enter') trocar(); });
+  });
 }
 
 /* ============================================================
@@ -90,7 +185,7 @@ function telaAcesso() {
   }
   $('tela').innerHTML =
     '<div class="acesso cartao-aco">' +
-    '<img class="logo-grande" src="' + window.INNOVUS_LOGO + '" alt="Grupo Innovus">' +
+    '<img class="logo-grande" data-logo src="' + window.TEMA.logo() + '" alt="Grupo Innovus">' +
     '<h1>Entrar no painel</h1>' +
     '<p class="sub">Painel de admissões do Grupo Innovus. ' +
     'Só quem trabalha com as fichas entra aqui.</p>' +
@@ -103,7 +198,7 @@ function telaAcesso() {
       '<input type="text" id="inUrl" value="' + esc(localStorage.getItem('adm_url') || '') + '"></div>') +
 
     '<div class="campo cheia" style="margin-bottom:14px"><label for="inUsuario">Usuário</label>' +
-    '<input type="text" id="inUsuario" autocomplete="username" autocapitalize="none" spellcheck="false"></div>' +
+    '<input type="text" id="inUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="RH"></div>' +
 
     '<div class="campo cheia"><label for="inSenha">Senha</label>' +
     '<input type="password" id="inSenha" autocomplete="current-password"></div>' +
@@ -133,6 +228,7 @@ function telaAcesso() {
     }
     var usuario = $('inUsuario').value.trim();
     var senha = $('inSenha').value;
+    var eraPadrao = senha === 'mudar123';
 
     if (!usuario || !senha) {
       $('acessoMsg').innerHTML = '<div class="aviso erro">Preencha usuário e senha.</div>';
@@ -145,6 +241,8 @@ function telaAcesso() {
     $('acessoMsg').innerHTML = '';
 
     window.API.entrar(usuario, senha).then(function () {
+      if (eraPadrao) { var sess = window.API.sessao(); if (sess) { sess.padrao = true; window.API.abrirSessao(sess); } }
+      ABA = 'nova';
       render();
     }).catch(function (e) {
       b.disabled = false; b.textContent = 'Entrar';

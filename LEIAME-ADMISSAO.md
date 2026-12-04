@@ -87,13 +87,13 @@ Abra o endereço do site e entre com:
 
 | Usuário | Senha |
 |---|---|
-| `admin` | `Vegas4747@` |
+| `RH` | `mudar123` |
 
 **Troque essa senha no primeiro dia.** No editor do Apps Script, escolha a função
 `trocarSenha`, e rode assim:
 
 ```js
-trocarSenha('admin', 'SuaNovaSenhaAqui')
+trocarSenha('rh', 'SuaNovaSenhaAqui')
 ```
 
 Mínimo de 8 caracteres. Editar a `SENHA_INICIAL` no topo do `Admissao.gs` não muda
@@ -233,7 +233,7 @@ usuário: o registro de acesso na aba Log mostra quem entrou e quando. Saiu algu
 **A planilha é o cofre.** Compartilhe com o mínimo de pessoas. Ela tem CPF, conta
 bancária e nome de filho menor.
 
-**As fotos ficam privadas.** Elas vão para a pasta `Vegas — Documentos de admissão`
+**As fotos ficam privadas.** Elas vão para a pasta `Grupo Innovus — Documentos de admissão`
 no Drive da conta que instalou o script, organizadas por mês e por candidato.
 Ninguém acessa por link: quem precisa ver, vê pelo painel, depois de entrar com
 usuário e senha. Compartilhe essa pasta do Drive com o mínimo de gente.
@@ -253,7 +253,7 @@ link. Use quando a vaga cair.
 
 | Sintoma | O que é |
 |---|---|
-| *Usuário ou senha incorretos* | Rode `verUsuarios()` no Apps Script para ver quem existe, e `trocarSenha('admin','NovaSenha123')` para redefinir. |
+| *Usuário ou senha incorretos* | Rode `verUsuarios()` no Apps Script para ver quem existe, e `redefinirRH()` para redefinir. |
 | *Chave do RH inválida* | Acontece se você usou o atalho do `js/chave.js` e a chave mudou. Rode `verChave` e atualize o arquivo. |
 | *Falta o endereço da planilha* | A chave está preenchida mas a URL não. Cole a URL `/exec` em `js/config.js`. |
 | *Ficha não encontrada* no link do candidato | A ficha foi apagada no painel, ou o link veio cortado pelo WhatsApp. Gere de novo. |
@@ -273,16 +273,22 @@ link. Use quando a vaga cair.
    Você vê o que o candidato vê e descobre o que falta perguntar.
 2. Leia as quatro declarações com o jurídico. Elas são o que sustenta a ficha se a
    admissão der problema depois.
-3. Troque a senha do `admin` e crie um usuário para cada pessoa do RH. Senha
+3. Troque a senha do `RH` e crie um usuário para cada pessoa do RH. Senha
    compartilhada não diz quem fez o quê.
 
 
 ---
 
-## Visual do Grupo Innovus
+## Grupo Innovus: o que mudou nesta versão
 
-- O fundo corporativo está em `img/fundo-innovus.jpg` (é o fundo enviado, sem a logo desenhada nele, porque a logo agora fica no topo de todas as telas).
-- A logo está em `img/logo-innovus.png` e também embutida em `js/logo.js`, para sair no PDF.
-- As cores ficam no começo de `css/admissao.css` (`--marinho` e `--laranja`).
-- Foram retirados: ATA (curso de vigilante), CNV (carteira de vigilante), a regra que tornava a ATA obrigatória para vigilante, a pergunta sobre tatuagem nas mãos e as fotos/textos de segurança das laterais. "Posto de serviço" virou "Setor / Unidade".
-- O `Admissao.gs` não foi alterado, para não quebrar a planilha e a URL já instaladas. O nome da planilha e da pasta do Drive continuam como estavam.
+- **Login do painel:** usuário `RH`, senha inicial `mudar123`. O painel sempre pede usuário e senha (a chave em `js/chave.js` ficou em branco de propósito).
+- **Configurações** (aba no painel): trocar a senha e escolher tema claro ou escuro. O botão de sol/lua no topo também alterna o tema, no painel e na ficha do candidato.
+- **Esqueceu a senha?** No Apps Script, rode `redefinirRH()`: volta para `mudar123` e apaga o usuário `admin` da versão antiga.
+- **Documentos pedidos** (só a lista da empresa): RG, CPF, CNH, CTPS Digital, comprovante de residência, certidão de nascimento/casamento, título de eleitor, certificado de reservista, certificado de escolaridade e cartão SIDPASS. Para quem tem filhos: certidão de nascimento, CPF, cartão de vacina e declaração de frequência escolar (7 a 14 anos).
+- Saíram: selfie, certidões negativas, pensão, uniforme, dados bancários, cônjuge e tudo que era de segurança (ATA, CNV, tatuagem).
+- **Visual:** fundo em `img/fundo-innovus.jpg`, logo em `img/` e embutida em `js/logo.js`. Cores no início de `css/admissao.css`.
+
+### Para publicar de novo
+1. Cole o `Admissao.gs` novo no Apps Script, rode `instalar()` e depois `redefinirRH()`.
+2. Em **Implantar > Gerenciar implantações**, edite a implantação existente e escolha **Nova versão** (assim a URL `/exec` continua a mesma).
+3. Suba os arquivos do site de novo.

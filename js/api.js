@@ -106,6 +106,13 @@ window.API = {
       });
   },
 
+  /* troca a senha do usuário logado; o servidor confere a senha atual */
+  alterarSenha: function (atual, nova) {
+    var s = this.sessao();
+    if (!s) return Promise.reject(new Error('Entre no painel de novo.'));
+    return this.chamar('alterarSenha', { usuario: s.usuario, senhaAtual: atual, novaSenha: nova }, false);
+  },
+
   /* o candidato manda cada arquivo na hora em que escolhe, um por
      requisição. Assim a barra de progresso é por documento e um
      erro de rede só derruba aquela foto, não a ficha inteira. */

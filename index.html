@@ -9,13 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/admissao.css">
+<link rel="stylesheet" href="css/admissao.css?v=20261204a">
+<script src="js/tema.js?v=20261204a"></script>
 </head>
 <body class="claro painel">
 
 <header class="topo">
   <div class="marca">
-    <img id="logoTopo" class="logo" alt="Grupo Innovus — Soluções Inteligentes">
+    <img id="logoTopo" data-logo class="logo" alt="Grupo Innovus — Soluções Inteligentes">
   </div>
   <div class="topo-dir">
     <nav class="abas" id="abas" hidden>
@@ -25,10 +26,15 @@
       <button data-aba="fichas">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Fichas
       </button>
+      <button data-aba="config">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configurações
+      </button>
     </nav>
     <span class="t"></span>
   </div>
 </header>
+
+<div class="env largo aviso-topo" id="avisoSenha" hidden></div>
 
 <div class="palco">
   <main class="env largo" id="tela"></main>

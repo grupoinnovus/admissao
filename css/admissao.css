@@ -403,3 +403,110 @@ dialog.lupa::backdrop{background:rgba(0,10,25,.9)}
 .acesso .sub{color:var(--fraco);margin:0 0 24px;text-align:center}
 .acesso .btn{width:100%}
 body.painel h1{font-family:var(--fonte-marca)}
+
+/* ============================================================
+   botão de tema no topo
+   ============================================================ */
+.btn-tema{
+  flex:0 0 auto;width:42px;height:42px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;padding:0;
+  background:#fff;border:1.5px solid var(--marinho);color:var(--marinho);
+}
+.btn-tema svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-tema:hover{background:var(--marinho);color:#fff}
+.topo-dir{margin-left:auto}
+.topo-dir + .btn-tema{margin-left:0}
+.topo .marca + .topo-dir{margin-left:auto}
+
+/* ============================================================
+   configurações
+   ============================================================ */
+.config-grade{display:grid;gap:20px;grid-template-columns:1fr;max-width:760px;margin:0 auto}
+@media (min-width:900px){.config-grade{grid-template-columns:1fr 1.2fr;max-width:none;align-items:start}}
+.sub-titulo{margin:6px 0 14px;font-size:17px;font-family:var(--fonte-marca);color:var(--marinho)}
+.opcoes-tema{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.op-tema{
+  display:grid;gap:10px;justify-items:center;padding:14px;cursor:pointer;
+  background:var(--campo);border:2px solid var(--campo-linha);border-radius:12px;color:var(--texto);
+}
+.op-tema b{font-size:15px}
+.op-tema.on{border-color:var(--laranja);box-shadow:0 0 0 3px rgba(255,82,0,.18)}
+.op-tema .amostra{
+  width:100%;height:56px;border-radius:8px;border:1px solid #9fb0c8;
+  background:linear-gradient(135deg,#f4f7fc 55%,#ff5200 55% 70%,#001b3d 70%);
+}
+.op-tema .amostra.escuro{background:linear-gradient(135deg,#0e1f38 55%,#ff5200 55% 70%,#001b3d 70%);border-color:#34496b}
+
+/* ============================================================
+   TEMA ESCURO
+   ============================================================ */
+:root[data-tema="escuro"]{
+  color-scheme:dark;
+  --fundo:#06111f;
+  --cartao:rgba(11,26,48,.93);
+  --texto:#e8eef8;
+  --fraco:#a2b3cb;
+  --linha:#24385a;
+  --campo:#0c1c33;
+  --campo-linha:#38507a;
+  --laranja-claro:#2b1a12;
+  --marinho:#e8eef8;           /* onde o marinho era cor de texto/traço, vira claro */
+  --laranja-esc:#ff8a4d;       /* laranja legível sobre fundo escuro */
+}
+:root[data-tema="escuro"] body::before{
+  background:
+    linear-gradient(rgba(3,11,26,.80),rgba(3,11,26,.84)),
+    var(--fundo) url(../img/fundo-innovus.jpg) center / cover no-repeat;
+}
+:root[data-tema="escuro"] .topo{
+  background:rgba(6,17,31,.90);color:var(--texto);
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+}
+:root[data-tema="escuro"] .topo .t{color:var(--texto)}
+:root[data-tema="escuro"] .topo .abas button,
+:root[data-tema="escuro"] .btn-tema{background:#0c1c33;border-color:#38507a;color:#e8eef8}
+:root[data-tema="escuro"] .topo .abas button:hover,
+:root[data-tema="escuro"] .btn-tema:hover{background:#e8eef8;color:#001b3d}
+:root[data-tema="escuro"] .topo .abas button.on{background:linear-gradient(180deg,#ff6a1f,var(--laranja));border-color:var(--laranja);color:#fff}
+
+:root[data-tema="escuro"] .abertura{background:linear-gradient(160deg,#0f2748 0%,#081a33 80%);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+:root[data-tema="escuro"] .prazo{background:#2b1a12;border-color:#6b3515;color:var(--texto)}
+:root[data-tema="escuro"] .secao,
+:root[data-tema="escuro"] .kpi,
+:root[data-tema="escuro"] .rolagem{box-shadow:0 4px 18px rgba(0,0,0,.35)}
+:root[data-tema="escuro"] .cartao-aco{
+  background:rgba(10,24,45,.92);border-color:var(--linha);border-top-color:var(--laranja);
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+:root[data-tema="escuro"] .cartao-aco .secao{background:#0c1c33}
+:root[data-tema="escuro"] .declaracoes{background:#0e2140}
+:root[data-tema="escuro"] .rodape{background:rgba(6,17,31,.96);box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+:root[data-tema="escuro"] .simnao button.on{background:var(--laranja);border-color:var(--laranja);color:#fff}
+:root[data-tema="escuro"] .btn.sec{background:transparent;border-color:#6f86ad;color:#e8eef8}
+:root[data-tema="escuro"] .btn.sec:hover:not(:disabled){background:#e8eef8;color:#001b3d}
+:root[data-tema="escuro"] .marcar.marcada{background:rgba(31,157,90,.16)}
+:root[data-tema="escuro"] .foto.pronta{background:rgba(31,157,90,.14)}
+:root[data-tema="escuro"] .foto .mini.pdf{background:#142a4d}
+:root[data-tema="escuro"] .foto .mini,
+:root[data-tema="escuro"] .doc-cartao img{background:#fff}
+:root[data-tema="escuro"] .campo input::placeholder{color:#7e92b0}
+:root[data-tema="escuro"] .campo input:focus,
+:root[data-tema="escuro"] .campo select:focus,
+:root[data-tema="escuro"] .campo textarea:focus{box-shadow:0 0 0 3px rgba(255,138,77,.28)}
+:root[data-tema="escuro"] .aviso.info{background:#0f2442;border-color:#27476f}
+:root[data-tema="escuro"] .aviso.erro{background:#3a1511;border-color:#7a2a20;color:#ffc9c0}
+:root[data-tema="escuro"] .aviso.bom{background:#0f2e20;border-color:#1f6a45;color:#a8ebc7}
+:root[data-tema="escuro"] .tabela thead th{background:#12294a}
+:root[data-tema="escuro"] .tabela tbody tr:hover{background:#10264a}
+:root[data-tema="escuro"] .selo.aguardando{background:#4a2410;color:#ffc19c}
+:root[data-tema="escuro"] .selo.preenchida{background:#10402a;color:#9fe5bf}
+:root[data-tema="escuro"] .selo.conferida{background:#173a6b;color:#bcd6ff}
+:root[data-tema="escuro"] dialog{background:#0b1a30;border-color:var(--linha)}
+:root[data-tema="escuro"] dialog::backdrop{background:rgba(0,6,16,.75)}
+:root[data-tema="escuro"] .toast{background:#e8eef8;color:#001b3d;border-color:#e8eef8}
+:root[data-tema="escuro"] .op-tema.on{box-shadow:0 0 0 3px rgba(255,138,77,.28)}
+:root[data-tema="escuro"] .kpi .n{color:#fff}
+:root[data-tema="escuro"] .kpi.alerta .n{color:var(--laranja-esc)}
+:root[data-tema="escuro"] .zap{color:#fff}
+/* assinatura continua em fundo branco: o traço é escuro */
+:root[data-tema="escuro"] .assina{background:#fff}

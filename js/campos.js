@@ -31,61 +31,30 @@ window.SECOES_CANDIDATO = [
   {
     id: 'documentos',
     nome: 'Documentos pessoais',
-    texto: 'Fotografe cada documento com o próprio celular. Apoie numa superfície clara, ' +
-           'sem sombra em cima, e confira se dá para ler antes de enviar.',
+    texto: 'Envie cada documento digitalizado, em foto ou PDF, bem identificado. ' +
+           'Apoie numa superfície clara, sem sombra em cima, e confira se dá para ler antes de enviar.',
     campos: [
-      { id: 'doc_ctps',     rot: 'Carteira de Trabalho Digital', tipo: 'foto', obrig: true,
-        ajuda: 'No aplicativo CTPS Digital, toque em Contratos e depois em compartilhar. Serve a foto da tela ou o PDF.' },
-      { id: 'doc_cpf',      rot: 'CPF',                          tipo: 'foto', obrig: true,
-        ajuda: 'Se o número já estiver no seu RG ou na CNH, pode mandar o mesmo documento aqui.' },
       { id: 'doc_rg',       rot: 'RG',                           tipo: 'foto', obrig: true,
         partes: ['Frente', 'Verso'] },
+      { id: 'doc_cpf',      rot: 'Cópia do CPF',                 tipo: 'foto', obrig: true,
+        ajuda: 'Se o número já estiver no seu RG ou na CNH, pode mandar o mesmo documento aqui.' },
 
-      { id: 'tem_cnh',      rot: 'Você tem CNH válida?',         tipo: 'simnao', obrig: true },
-      { id: 'doc_cnh',      rot: 'CNH',                          tipo: 'foto', se: 'tem_cnh=Sim', obrig: true,
+      { id: 'tem_cnh',      rot: 'Você tem CNH?',                tipo: 'simnao', obrig: true },
+      { id: 'doc_cnh',      rot: 'Cópia da CNH',                 tipo: 'foto', se: 'tem_cnh=Sim', obrig: true,
         partes: ['Frente', 'Verso'],
         ajuda: 'Se usa a CNH digital, o PDF do aplicativo Carteira Digital de Trânsito também serve.' },
 
-      { id: 'doc_residencia', rot: 'Comprovante de residência',  tipo: 'foto', obrig: true,
+      { id: 'doc_ctps',     rot: 'CTPS Digital',                 tipo: 'foto', obrig: true,
+        ajuda: 'No aplicativo CTPS Digital, toque em Contratos e depois em compartilhar. Serve a foto da tela ou o PDF.' },
+      { id: 'doc_residencia', rot: 'Cópia do comprovante de residência (atual)', tipo: 'foto', obrig: true,
         ajuda: 'Conta de luz, água ou telefone dos últimos três meses. Pode estar no nome de outra pessoa da casa.' },
-      { id: 'doc_titulo',   rot: 'Título de eleitor',            tipo: 'foto', obrig: true },
-      { id: 'doc_reservista', rot: 'Certificado de reservista',  tipo: 'foto',
-        nota: 'só homens até 45 anos', partes: ['Frente', 'Verso'] },
-
-      { id: 'doc_escolaridade', rot: 'Comprovante de escolaridade', tipo: 'foto', obrig: true,
-        ajuda: 'Histórico, diploma ou declaração da escola.' },
-      { id: 'doc_certidao', rot: 'Certidão de nascimento ou casamento', tipo: 'foto', obrig: true },
-
-      { id: 'doc_selfie',   rot: 'Selfie com fundo branco',      tipo: 'foto', obrig: true,
-        camera: 'user',
-        ajuda: 'Fica no lugar da antiga foto 3x4. De frente para uma parede branca, rosto inteiro, ' +
-               'sem boné, sem óculos escuros e sem ninguém atrás. Luz de frente, não de costas.' }
-    ]
-  },
-
-  {
-    id: 'familia',
-    nome: 'Cônjuge e filhos',
-    texto: 'Serve para o imposto de renda e para o salário-família.',
-    campos: [
-      { id: 'conjuge_dep',  rot: 'Cônjuge será seu dependente no imposto de renda?', tipo: 'simnao', obrig: true },
-      { id: 'conjuge_nome', rot: 'Nome do cônjuge',              tipo: 'texto', se: 'conjuge_dep=Sim', obrig: true, larg: 'cheia' },
-      { id: 'conjuge_nasc', rot: 'Data de nascimento do cônjuge', tipo: 'data',  se: 'conjuge_dep=Sim', obrig: true },
-
-      { id: 'tem_filhos',   rot: 'Tem filhos menores de 14 anos?', tipo: 'simnao', obrig: true },
-      { id: 'filhos',       rot: 'Filhos',                       tipo: 'filhos', se: 'tem_filhos=Sim', obrig: true },
-
-      { id: 'dep_certidao', rot: 'Certidão de nascimento dos filhos', tipo: 'foto', se: 'tem_filhos=Sim', obrig: true,
-        varios: true, ajuda: 'Uma foto por filho. Toque em adicionar para mandar a próxima.' },
-      { id: 'dep_cpf',      rot: 'CPF dos filhos',               tipo: 'foto', se: 'tem_filhos=Sim',
-        varios: true, nota: 'se já tiverem CPF emitido' },
-      { id: 'dep_escola',   rot: 'Comprovante de frequência escolar', tipo: 'foto', se: 'tem_filhos=Sim',
-        varios: true, nota: 'filhos de 7 a 14 anos',
-        ajuda: 'A declaração que a escola emite. Uma por filho nessa idade.' },
-      { id: 'dep_vacina',   rot: 'Caderneta de vacinação',       tipo: 'foto', se: 'tem_filhos=Sim',
-        nota: 'filhos de até 7 anos',
-        partes: ['Página de identificação', 'Página das vacinas'],
-        ajuda: 'São duas fotos: a página com o nome da criança e a página onde ficam as doses carimbadas.' }
+      { id: 'doc_certidao', rot: 'Cópia da certidão de nascimento ou casamento', tipo: 'foto', obrig: true,
+        ajuda: 'Se tiver dependente, envie também o CPF do dependente.' },
+      { id: 'doc_titulo',   rot: 'Cópia do título de eleitor',   tipo: 'foto', obrig: true },
+      { id: 'doc_reservista', rot: 'Cópia do certificado de reservista', tipo: 'foto',
+        nota: 'só homens', partes: ['Frente', 'Verso'] },
+      { id: 'doc_escolaridade', rot: 'Cópia do certificado de escolaridade', tipo: 'foto', obrig: true,
+        ajuda: 'Histórico, diploma ou declaração da escola.' }
     ]
   },
 
@@ -93,68 +62,29 @@ window.SECOES_CANDIDATO = [
     id: 'transporte',
     nome: 'Vale transporte',
     campos: [
-      { id: 'vt',           rot: 'Você quer receber vale transporte?', tipo: 'simnao', obrig: true },
-      { id: 'vt_qtd',       rot: 'Quantas passagens por dia',    tipo: 'num',   se: 'vt=Sim', obrig: true,
-        ajuda: 'Conte ida e volta. Dois ônibus na ida e dois na volta são 4.' },
-      { id: 'vt_valor',     rot: 'Valor gasto por dia',          tipo: 'moeda', se: 'vt=Sim', obrig: true, dica: 'R$ 0,00' },
-      { id: 'vt_linhas',    rot: 'Quais linhas você pega',       tipo: 'texto', se: 'vt=Sim', larg: 'cheia' },
-      { id: 'vt_cartao',    rot: 'Você já tem cartão de passagem?', tipo: 'simnao', se: 'vt=Sim', obrig: true },
-      { id: 'vt_cartao_foto', rot: 'Foto do cartão de passagem', tipo: 'foto', se: 'vt_cartao=Sim', obrig: true,
-        ajuda: 'O lado onde aparece o número.' }
+      { id: 'vt',           rot: 'Você vai usar vale transporte?', tipo: 'simnao', obrig: true },
+      { id: 'doc_sidpass',  rot: 'Cópia do cartão SIDPASS', tipo: 'foto', se: 'vt=Sim', obrig: true,
+        ajuda: 'O lado onde aparece o número do cartão.' }
     ]
   },
 
   {
-    id: 'uniforme',
-    nome: 'Uniforme',
+    id: 'familia',
+    nome: 'Filhos',
+    texto: 'Se tiver filhos, envie os documentos da criança.',
     campos: [
-      { id: 'uni_blusa',  rot: 'Blusa',  tipo: 'opcao', obrig: true, opcoes: ['PP', 'P', 'M', 'G', 'GG', 'XG'] },
-      { id: 'uni_calca',  rot: 'Calça',  tipo: 'texto', obrig: true, dica: '42' },
-      { id: 'uni_sapato', rot: 'Sapato', tipo: 'texto', obrig: true, dica: '41' }
-    ]
-  },
+      { id: 'tem_filhos',   rot: 'Você tem filhos?', tipo: 'simnao', obrig: true },
+      { id: 'filhos',       rot: 'Filhos',                       tipo: 'filhos', se: 'tem_filhos=Sim', obrig: true },
 
-  {
-    id: 'banco',
-    nome: 'Dados bancários',
-    texto: 'É por onde entra o seu salário. Confira dígito por dígito.',
-    campos: [
-      { id: 'pix',        rot: 'Chave PIX',        tipo: 'texto', larg: 'cheia',
-        ajuda: 'CPF, telefone, e-mail ou chave aleatória. Preencha o PIX ou a conta abaixo.' },
-      { id: 'banco',      rot: 'Banco',            tipo: 'texto' },
-      { id: 'agencia',    rot: 'Agência',          tipo: 'texto' },
-      { id: 'conta',      rot: 'Número da conta',  tipo: 'texto', ajuda: 'Com o dígito.' },
-      { id: 'tipo_conta', rot: 'Tipo de conta',    tipo: 'opcao', opcoes: ['Conta corrente', 'Poupança'] },
-      { id: 'email_ponto', rot: 'E-mail para o aplicativo de ponto', tipo: 'email', obrig: true, larg: 'cheia',
-        ajuda: 'É por ele que você recebe o acesso para bater o ponto.' }
-    ]
-  },
-
-  {
-    id: 'pensao',
-    nome: 'Pensão alimentícia',
-    campos: [
-      { id: 'pensao',     rot: 'Você paga pensão descontada em folha?', tipo: 'simnao', obrig: true },
-      { id: 'pensao_doc', rot: 'Decisão judicial ou acordo', tipo: 'foto', se: 'pensao=Sim', obrig: true,
-        varios: true, ajuda: 'Sem o documento, o desconto não pode ser feito. Pode mandar mais de uma página.' }
-    ]
-  },
-
-  {
-    id: 'certidoes',
-    nome: 'Certidões negativas',
-    texto: 'Três certidões, todas gratuitas e emitidas na hora. Toque no link, baixe o PDF e envie aqui mesmo.',
-    campos: [
-      { id: 'cert_eleitoral', rot: 'Justiça Eleitoral', tipo: 'foto', obrig: true,
-        link: 'https://www.tse.jus.br/servicos-eleitorais/certidoes/certidao-de-quitacao-eleitoral',
-        linkRot: 'Emitir no site do TSE' },
-      { id: 'cert_federal',   rot: 'Justiça Federal',   tipo: 'foto', obrig: true,
-        link: 'https://certidao-unificada.cjf.jus.br/#/solicitacao-certidao',
-        linkRot: 'Emitir no site do CJF' },
-      { id: 'cert_estadual',  rot: 'Justiça Criminal Estadual', tipo: 'foto', obrig: true, varios: true,
-        link: 'https://www3.tjrj.jus.br/CJE/certidao',
-        linkRot: 'Emitir no site do TJRJ',
-        ajuda: 'O link é do Rio de Janeiro. Se você morou em outro estado nos últimos 5 anos, emita também no tribunal de lá.' }
+      { id: 'dep_certidao', rot: 'Certidão de nascimento', tipo: 'foto', se: 'tem_filhos=Sim', obrig: true,
+        varios: true, ajuda: 'Uma foto por filho. Toque em adicionar para mandar a próxima.' },
+      { id: 'dep_cpf',      rot: 'CPF',                          tipo: 'foto', se: 'tem_filhos=Sim', obrig: true,
+        varios: true, ajuda: 'Um por filho.' },
+      { id: 'dep_vacina',   rot: 'Cartão de vacina',             tipo: 'foto', se: 'tem_filhos=Sim', obrig: true,
+        varios: true, ajuda: 'Um por filho. Mande a página com o nome da criança e a das vacinas.' },
+      { id: 'dep_escola',   rot: 'Declaração de frequência escolar', tipo: 'foto', se: 'tem_filhos=Sim',
+        varios: true, nota: 'de 7 a 14 anos',
+        ajuda: 'A declaração que a escola emite. Só para filhos nessa idade, uma por filho.' }
     ]
   },
 
@@ -164,7 +94,7 @@ window.SECOES_CANDIDATO = [
     campos: [
       { id: 'dec_nome', rot: 'Seu nome completo', tipo: 'texto', obrig: true, larg: 'cheia' },
       { id: 'dec_cpf',  rot: 'Seu CPF',           tipo: 'cpf',   obrig: true },
-      { id: 'dec_ciente', rot: 'Li o checklist inteiro e entendi os prazos', tipo: 'check', obrig: true },
+      { id: 'dec_ciente', rot: 'Li a lista de documentos e entendi os prazos', tipo: 'check', obrig: true },
       { id: 'dec_verdade', rot: 'As informações que preenchi são verdadeiras', tipo: 'check', obrig: true },
       { id: 'dec_prazo', rot: 'Entendi que documento faltando pode inviabilizar a admissão', tipo: 'check', obrig: true },
       { id: 'dec_lgpd', rot: 'Autorizo o uso dos meus dados para a admissão, conforme a LGPD', tipo: 'check', obrig: true },

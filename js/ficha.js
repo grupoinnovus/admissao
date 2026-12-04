@@ -12,7 +12,7 @@ var $ = function (id) { return document.getElementById(id); };
 
 /* ---------- abertura ---------- */
 document.addEventListener('DOMContentLoaded', function () {
-  $('logoTopo').src = window.INNOVUS_LOGO;
+  $('logoTopo').src = window.TEMA.logo();
 
   if (!ID) return falhar('Link incompleto',
     'Este endereço não traz o código da ficha. Peça ao RH para reenviar o link.');

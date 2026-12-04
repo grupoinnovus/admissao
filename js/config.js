@@ -19,7 +19,7 @@ window.ADM_CONFIG = {
   /* Preenchimento automático do formulário do RH. Nada secreto:
      são dados que já saem impressos na ficha do candidato. */
   empresa: {
-    razao: '',
+    razao: 'Grupo Innovus',
     cnpj: '',
     telRh: ''
   },
